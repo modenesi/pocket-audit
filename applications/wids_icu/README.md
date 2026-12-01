@@ -1,4 +1,4 @@
-# ICU mortality (WiDS Datathon 2020)
+# Hospital mortality of ICU stays (WiDS Datathon 2020)
 
 The WiDS Datathon 2020 data hold 91,713 ICU stays from 147 hospitals, with first-day measurements, in-hospital
 mortality, and the APACHE IVa predicted probability of death.

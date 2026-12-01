@@ -22,9 +22,9 @@ under-predicts. Concentrated errors barely move an average, and opposite errors 
   δ = μ(focal group) − μ(reference group).
 
 A *pocket* is a set of observations that are similar in how the outcome is predicted from their features. The
-pockets are learned from the data, not chosen by hand. The audit needs only features, outcomes and fixed
-predictions, not access to the assessed model's internals (similarity comes from a separate auxiliary forest), so it
-also works for proprietary scores.
+pockets are learned from the data, not chosen by hand. The audit uses features, outcomes and fixed
+predictions, not the assessed model's internals (similarity comes from a separate auxiliary forest), so it also
+applies to proprietary scores.
 
 Because the pockets are learned from the outcome, not from any model's errors, one frozen map can audit several
 assessed models and compare groups within shared pockets. The forest emphasizes predictive features and needs no
@@ -35,7 +35,7 @@ rescaling of numeric features or imputation of their missing values.
 1. **Split.** Observations, or the independent units that hold them (hospitals, patients), are split into
    *development*, *discovery* and *audit* sets. The audit set is never used to form pockets.
 2. **Learn pockets on the discovery set.** A random forest predicts the outcome from the features. Two observations
-   are similar when they often land in the same leaves, which weighs every feature by its relevance to the outcome.
+   are similar when they often land in the same leaves, which in effect weighs each feature by its relevance to the outcome.
    A nested stochastic block model groups the resulting similarity graph into pockets. A ridge-regression grouping
    runs alongside as a linear companion. Protected attributes never enter the similarity.
 3. **Freeze and assign.** The pocket map is frozen. Each audit observation is assigned to a pocket, or *abstains*
